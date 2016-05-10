@@ -22,6 +22,7 @@ It runs the a job that controls the client activity periodically and removes cli
 * **TicTacToeEnginePool :** It containes initialized game engines in itself and maintain them. 
 
 ![Design Option#1 ](http://www.busradeniz.com/wp-content/uploads/2016/05/design_option1.png)
+_You can see the description of shapes in [Appendix-A](https://github.com/busradeniz/tic-tac-toe/wiki/Design-Document#appendix---a) _
 
 In this design option, work flow as below : 
 * Client sends request and XMLRPCServer module catches the request, 
@@ -38,7 +39,34 @@ In this design option, work flow as below :
 
 
 ## Design Option#2 
+* **XMLRPCServer :**  It is responsible to listen client requests and then trigger TicTacToeController according to request type. XMLRPCServer module includes _xmlrpclib_ in order to achieve communication with clients. _xmlrpclib_ handles each request at  different and new thread. 
+
+API methods are defined in this layer.
+
+* **TicTacToeController :**  It is responsible to handle request which comes from XMLRPCServer. Since coming requests are in different threads by means of _xmlrpclib_, this design option is multithread. TicTacToeController communicate with TicTacToeApp to get the latest status of game and then creates a new game engine. After game engine sends the response of current move, game engine is killed. 
+
+Also it is responsible to communicate with TicTacToeApp, reads and writes the latest status of active games to TicTacToeApp.
+
+It runs the a job that controls the client activity periodically and removes client which does not send a request in last 60 sec. 
+
+
+* **TicTacToeApp :** It stores the latest games, game status in the singleton object and communicate with only TicTacToeController. It is initialized with application and alive during server application life. 
+
 ![Design Option#1 ](http://www.busradeniz.com/wp-content/uploads/2016/05/design_option2.png)
+_You can see the description of shapes in [Appendix-A](https://github.com/busradeniz/tic-tac-toe/wiki/Design-Document#appendix---a) _
+
+In this design option, work flow as below : 
+* Client sends request and XMLRPCServer module catches the request, 
+* TicTacToeController creates a new thread to handle request and add it to request queue
+* When the request comes to top of queue, one of the TicTacToeGameEngine which is already initialized in TicTacToeGameEnginePool handles, runs the move and returns to  TicTacToeController.
+* TicTacToeController informs XMLRPCServer module and ensures that XMLRPCServer returns response to client
+
+### Pros of Design Option#1
+* No latency : Since each request has own thread and game engine, there will not be latency caused by request queue and returns response in normal execution time
+* More scalable system
+
+### Cons of Design Option#1
+* Memory management : In case of huge numbers of clients, there will be memory out of bound errors and the system becomes unable to respond.
 
 
 # Appendix - A
