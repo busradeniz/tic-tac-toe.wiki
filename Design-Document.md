@@ -75,10 +75,20 @@ This [Tic Tac Toe engine](https://github.com/doronrk/tic-tac-toe-AI) will be use
 
 
 # API methods
+## Start Game
+Starts a new game and returns a cookie value to be able to call the other API methods related with active game.
+> 
+_string cookie, string board = startGame(string gameName)_
 
+## Move 
+Makes move and returns the latest board (the opponent side makes move) 
+> 
+_boolean isGameOver, string board = move(string cookie, int move)_
 
-
-
+## Quit game  
+Quits and deletes game
+> 
+_boolean isQuitted = quit(string cookie)_
 
 
 # Appendix - A
