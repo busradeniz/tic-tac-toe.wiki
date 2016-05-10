@@ -68,6 +68,10 @@ In this design option, work flow as below :
 ### Cons of Design Option#1
 * Memory management : In case of huge numbers of clients, there will be memory out of bound errors and the system becomes unable to respond.
 
+## Result 
+[Design Option#2 ](https://github.com/busradeniz/tic-tac-toe/wiki/Design-Document#design-option2) will be implemented in this project. 
+
+This [Tic Tac Toe engine](https://github.com/doronrk/tic-tac-toe-AI) will be used in project.
 
 # Appendix - A
 | Shape | Description                                                                                            |
