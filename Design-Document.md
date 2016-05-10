@@ -1,1 +1,49 @@
-design doc
+# Overall System Architecture 
+System architecture will be client-server architecture. 
+
+![Overall system architecture](http://www.busradeniz.com/wp-content/uploads/2016/05/Picture1.png)
+
+# Server Software Architecture
+## Design Option#1 
+
+* **XMLRPCServer :**  It is responsible to listen client requests and then trigger TicTacToeController according to request type. XMLRPCServer module includes _xmlrpclib_ in order to achieve communication with clients. _xmlrpclib_ handles each request at  different and new thread. 
+
+API methods are defined in this layer.
+
+* **TicTacToeController :**  It is responsible to handle request which comes from XMLRPCServer and creates new threads for requests. It includes a queue for threads.  According to work on queue, TicTacToeController send the requested move to already initialized game engines in TicTacToeGameEnginePool and wait for response from game engine. 
+
+Also it is responsible to communicate with TicTacToeApp, reads and writes the latest status of active games to TicTacToeApp.
+
+It runs the a job that controls the client activity periodically and removes client which does not send a request in last 60 sec. 
+
+
+* **TicTacToeApp :** It stores the latest games, game status in the singleton object and communicate with only TicTacToeController. It is initialized with application and alive during server application life. 
+
+* **TicTacToeEnginePool :** It containes initialized game engines in itself and maintain them. 
+
+![Design Option#1 ](http://www.busradeniz.com/wp-content/uploads/2016/05/design_option1.png)
+
+In this design option, work flow as below : 
+* Client sends request and XMLRPCServer module catches the request, 
+* TicTacToeController creates a new thread to handle request and add it to request queue
+* When the request comes to top of queue, one of the TicTacToeGameEngine which is already initialized in TicTacToeGameEnginePool handles, runs the move and returns to  TicTacToeController.
+* TicTacToeController informs XMLRPCServer module and ensures that XMLRPCServer returns response to client
+
+### Pros of Design Option#1
+* Memory management : Server never gets out of memory exception since there are initialized game engines. 
+
+### Cons of Design Option#1
+* Latency : In case of huge numbers of client, most probably there will be latency while responding client requests.
+* Not scalable system
+
+
+## Design Option#2 
+![Design Option#1 ](http://www.busradeniz.com/wp-content/uploads/2016/05/design_option2.png)
+
+
+# Appendix - A
+| Shape | Description                                                                                            |
+|:--------------------:|---------------------------------------------------------------------------------------------|
+|   ![](http://www.busradeniz.com/wp-content/uploads/2016/05/game_engine.png) | Tic Tac Toe engine instance                                                                         |
+|   ![](http://www.busradeniz.com/wp-content/uploads/2016/05/request.png) | Request  
+|   ![](http://www.busradeniz.com/wp-content/uploads/2016/05/request_queue.png) | Request queue  
