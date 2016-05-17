@@ -12,10 +12,11 @@
  5. [End Game] (#end-game)
 4. [Basic flow between client and server] (#basic-flow-between-client-and-server)
 5. [Internal Server flows] (#internal-server-flows)
- 1. Creation a new game activity diagram (#creation-a-new-game-activity-diagram)
- 2. Check move validity activity diagram (#check-move-validity-activity-diagram)
- 3. Move activitiy diagram (#move-activity-diagram)
- 4. Check win condition (#check-win-condition-diagram)
+ 1. [Creation a new game activity diagram] (#creation-a-new-game-activity-diagram)
+ 2. [Check move validity activity diagram] (#check-move-validity-activity-diagram)
+ 3. [Move activitiy diagram] (#move-activity-diagram)
+ 4. [Check win condition] (#check-win-condition-activity-diagram)
+ 5. [End game] (#end-game-activity-diagram)
 
 
 
