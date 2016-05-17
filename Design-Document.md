@@ -78,24 +78,24 @@ This [Tic Tac Toe engine](https://github.com/doronrk/tic-tac-toe-AI) will be use
 ## Start Game
 Starts a new game and returns a game id value to be able to call the other API methods related with active game.
 > 
-_int game_id = new_game()_
+int game_id = new_game()
 
 
 ## Check move validity
 Checks move validity and return boolean value to client
 > 
-_boolean isInvalid = is_move_invalid(int game_id, int move)  _
+boolean isInvalid = is_move_invalid(int game_id, int move)  
  
 
 ## Move 
 Makes move and returns the latest board (the opponent side makes move) 
 > 
-_array board = new_move(int game_id, int move) _
+array board = new_move(int game_id, int move) 
 
 ## Check win condition
 Checks win condition and returns int value 
 >
-_int winner = check_win(int game_id) _
+int winner = check_win(int game_id) 
 
 * if winner equals to -1 = no winner, game should contunie 
 * if winner equals to 1 = winner is X
@@ -104,12 +104,12 @@ _int winner = check_win(int game_id) _
 ## End game  
 Ends and deletes game
 > 
-_boolean isEnded = end_game(game_id) _
+boolean isEnded = end_game(game_id) 
 
 
 # Basic flow between client and server 
 
-![](http://www.busradeniz.com/basic_lifecycle_game/)
+![](http://www.busradeniz.com/wp-content/uploads/2016/05/Basic_LifeCycle_Game-1.png)
 
 
 # Appendix - A
