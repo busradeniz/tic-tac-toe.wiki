@@ -1,3 +1,19 @@
+#Contents
+1. [Overall System Architecture ](#overall-system-architecture)
+2. [Server Software Architecture](#server-software-architecture)
+  1. [Design Option 1](#design-option1)
+  2. [Design Option 2](#design-option2)
+  3. [Design Result](#design-result)
+3. [Server API methods] (#api-methods)
+ 1. [Start Game] (#start-game)
+ 2. [Check Move Validity] (#check-move-validity)
+ 3. [Move] (#move)
+ 4. [Check Win Condition] (#check-win-condition)
+ 5. [End Game] (#end-game)
+4. [Basic flow between client and server] (#basic-flow-between-client-and-server)
+
+
+
 # Overall System Architecture 
 System architecture will be client-server architecture. 
 
