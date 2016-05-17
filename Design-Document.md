@@ -11,6 +11,11 @@
  4. [Check Win Condition] (#check-win-condition)
  5. [End Game] (#end-game)
 4. [Basic flow between client and server] (#basic-flow-between-client-and-server)
+5. [Internal Server flows] (#internal-server-flows)
+ 1. Creation a new game activity diagram (#creation-a-new-game-activity-diagram)
+ 2. Check move validity activity diagram (#check-move-validity-activity-diagram)
+ 3. Move activitiy diagram (#move-activity-diagram)
+ 4. Check win condition (#check-win-condition-diagram)
 
 
 
@@ -140,8 +145,11 @@ boolean isEnded = end_game(game_id)
 ## Move activity diagram
 ![Move](http://www.busradeniz.com/wp-content/uploads/2016/05/Move_activity_diagram.png)
 
-## Check win condition diagram
-![Check win condition](http://www.busradeniz.com/wp-content/uploads/2016/05/Move_activity_diagram.png)
+## Check win condition activity diagram
+![Check win condition](http://www.busradeniz.com/wp-content/uploads/2016/05/Check_win_condition.png)
+
+## End game activity diagram
+![End game](http://www.busradeniz.com/wp-content/uploads/2016/05/end_game.png)
 
 
 # Appendix - A
