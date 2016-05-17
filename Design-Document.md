@@ -128,6 +128,22 @@ boolean isEnded = end_game(game_id)
 ![](http://www.busradeniz.com/wp-content/uploads/2016/05/Basic_LifeCycle_Game-1.png)
 
 
+# Internal server flows 
+
+## Creation a new game activity diagram
+![Creation a new game](http://www.busradeniz.com/wp-content/uploads/2016/05/New_Game_Creation_Activity_Diagrams.png)
+
+
+## Check move validity activity diagram
+![Check Move Validity](http://www.busradeniz.com/wp-content/uploads/2016/05/Check_Move_validity.png)
+
+## Move activity diagram
+![Move](http://www.busradeniz.com/wp-content/uploads/2016/05/Move_activity_diagram.png)
+
+## Check win condition diagram
+![Check win condition](http://www.busradeniz.com/wp-content/uploads/2016/05/Move_activity_diagram.png)
+
+
 # Appendix - A
 | Shape | Description                                                                                            |
 |:--------------------:|---------------------------------------------------------------------------------------------|
