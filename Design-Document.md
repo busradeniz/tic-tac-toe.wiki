@@ -106,6 +106,12 @@ Ends and deletes game
 > 
 _boolean isEnded = end_game(game_id) _
 
+
+# Basic flow between client and server 
+
+![](http://www.busradeniz.com/basic_lifecycle_game/)
+
+
 # Appendix - A
 | Shape | Description                                                                                            |
 |:--------------------:|---------------------------------------------------------------------------------------------|
